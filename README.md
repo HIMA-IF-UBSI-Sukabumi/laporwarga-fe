@@ -1,6 +1,6 @@
 # LaporWarga
 
-Platform web responsif untuk pelaporan kerusakan infrastruktur dan fasilitas umum lingkungan secara digital, transparan, dan terdokumentasi.
+Platform web responsif untuk pelaporan kerusakan infrastruktur dan fasilitas umum lingkungan secara digital, transparan, dan terdokumentasi untuk desa.
 
 ## Teknologi Utama (Phase 1)
 

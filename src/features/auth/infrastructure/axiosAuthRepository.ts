@@ -10,7 +10,10 @@ export const axiosAuthRepository: AuthRepository = {
   async login(values: LoginFormValues): Promise<AuthSessionPreview> {
     const response = await axiosClient.post<AuthSessionPreview>(
       '/auth/login',
-      values,
+      {
+        email: values.email.trim(),
+        password: values.password,
+      },
     )
     return response.data
   },
@@ -25,5 +28,9 @@ export const axiosAuthRepository: AuthRepository = {
       },
     )
     return response.data
+  },
+
+  async logout(): Promise<void> {
+    await axiosClient.post('/auth/logout')
   },
 }

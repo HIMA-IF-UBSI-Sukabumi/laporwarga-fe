@@ -1,4 +1,4 @@
-import { axiosClient } from '@/shared/api/axiosClient'
+import { axiosClient, unwrapApiData } from '@/shared/api/axiosClient'
 import type {
   AuthSessionPreview,
   LoginFormValues,
@@ -8,26 +8,24 @@ import type { AuthRepository } from '@/features/auth/domain/authRepository'
 
 export const axiosAuthRepository: AuthRepository = {
   async login(values: LoginFormValues): Promise<AuthSessionPreview> {
-    const response = await axiosClient.post<AuthSessionPreview>(
-      '/auth/login',
-      {
-        email: values.email.trim(),
-        password: values.password,
-      },
-    )
-    return response.data
+    const response = await axiosClient.post<
+      AuthSessionPreview | { data: AuthSessionPreview }
+    >('/auth/login', {
+      email: values.email.trim(),
+      password: values.password,
+    })
+    return unwrapApiData(response.data)
   },
 
   async register(values: RegisterFormValues): Promise<AuthSessionPreview> {
-    const response = await axiosClient.post<AuthSessionPreview>(
-      '/auth/register',
-      {
-        fullName: values.fullName.trim(),
-        email: values.email.trim(),
-        password: values.password,
-      },
-    )
-    return response.data
+    const response = await axiosClient.post<
+      AuthSessionPreview | { data: AuthSessionPreview }
+    >('/auth/register', {
+      fullName: values.fullName.trim(),
+      email: values.email.trim(),
+      password: values.password,
+    })
+    return unwrapApiData(response.data)
   },
 
   async logout(): Promise<void> {

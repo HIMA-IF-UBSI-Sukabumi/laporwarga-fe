@@ -98,6 +98,8 @@ function AdminDashboardLayout() {
   const location = useLocation()
   const navigate = useNavigate()
   const authUser = useAuthStore((state) => state.user)
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
+  const isAdminSession = isAuthenticated && authUser?.role === 'admin'
   const logoutMutation = useLogoutMutation()
   const admin = authUser
     ? {
@@ -115,6 +117,8 @@ function AdminDashboardLayout() {
     setQuickVerifyTarget,
     feedbackBanner,
     setFeedbackBanner,
+    errorBanner,
+    setErrorBanner,
     handleApplyModeration,
     outletContextValue,
   } = useAdminDashboardState()
@@ -423,6 +427,51 @@ function AdminDashboardLayout() {
           id="admin-main-content"
           className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6"
         >
+          {!isAdminSession && (
+            <div
+              role="status"
+              className="card border-warning/45 bg-warning-soft p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div className="space-y-1">
+                <p className="text-sm font-bold text-warning-ink">
+                  {isAuthenticated
+                    ? 'Sesi Aktif Bukan Akun Admin'
+                    : 'Anda Belum Masuk sebagai Admin'}
+                </p>
+                <p className="text-body-sm text-warning-ink/90">
+                  {isAuthenticated
+                    ? `Anda sedang masuk sebagai warga (${authUser?.email}). Masuk menggunakan akun Admin untuk memoderasi laporan atau mengelola kategori.`
+                    : 'Silakan masuk menggunakan akun Admin terlebih dahulu agar dapat memoderasi laporan dan menambah, mengubah, atau menghapus kategori.'}
+                </p>
+              </div>
+              <Link
+                id="admin-login-warning-link"
+                to="/masuk"
+                className="btn btn-primary btn-sm shrink-0"
+              >
+                Masuk sebagai Admin
+              </Link>
+            </div>
+          )}
+
+          {errorBanner && (
+            <div
+              role="alert"
+              className="p-3.5 sm:px-5 rounded-lg border border-danger/45 bg-danger-soft text-danger-ink flex items-center justify-between gap-3 text-body-sm"
+            >
+              <span className="font-medium">{errorBanner}</span>
+              <button
+                id="dismiss-admin-error-btn"
+                type="button"
+                onClick={() => setErrorBanner('')}
+                aria-label="Tutup pesan error"
+                className="font-bold px-2 py-0.5 rounded-xs hover:bg-danger/15 cursor-pointer"
+              >
+                &times;
+              </button>
+            </div>
+          )}
+
           {feedbackBanner && (
             <div
               role="status"
